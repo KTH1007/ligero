@@ -80,6 +80,24 @@ you need it, carry nothing you don't.
 | `ligero-metrics-micrometer` | Metrics adapter for Micrometer registries |
 | `ligero-test` | End-to-end testing utilities |
 
+## Starts in milliseconds
+
+With the [Ligero CLI](https://github.com/ligero-framework/ligero-cli#install) installed, plus Java 21 and Gradle:
+
+```bash
+ligero new my-api --package com.example.api
+cd my-api
+gradle run
+```
+
+Then, from another terminal:
+
+```bash
+curl http://localhost:8080/hello/Ana
+```
+
+The generated app logs its own startup time. On a MacBook with Java 21 it reported 40 ms for Ligero, 170 ms counting the JVM. Building and downloading dependencies with Gradle is extra.
+
 ## Installation
 
 Ligero is published to [Maven Central](https://central.sonatype.com/namespace/com.ligeroframework) under the `com.ligeroframework` group.
